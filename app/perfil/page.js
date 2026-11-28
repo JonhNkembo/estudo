@@ -6,7 +6,7 @@ import { supabaseBrowser } from '@/lib/supabase/client';
 const Aviso = ({ a }) => a && <p className={`msg ${a.t}`} role="status">{a.t === 'ok' ? <CheckCircle2 size={18} /> : <AlertCircle size={18} />}{a.m}</p>;
 
 export default function Perfil() {
-  const sb = useRef(supabaseBrowser()).current;
+  const sb = typeof window === 'undefined' ? null : supabaseBrowser();
   const [email, setEmail] = useState('');
   const [f, setF] = useState({ full_name: '', phone: '', goal: '' });
   const [a1, setA1] = useState(null);

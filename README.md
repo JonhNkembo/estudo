@@ -1,10 +1,15 @@
 # Estudo (Next.js + Supabase + agente Botpress)
 
+## Local
 1. Supabase > SQL Editor: rode `supabase/schema.sql`
-2. `cp .env.example .env.local` e preencha URL e anon key (Supabase > Project Settings > API)
-3. `npm install` e `npm run dev` -> http://localhost:3000
-4. Supabase > Authentication > URL Configuration: adicione `http://localhost:3000/auth/callback` e, depois de publicar, `https://SEU-SITE/auth/callback`
-5. Google: Authentication > Providers > Google (Client ID e Secret do Google Cloud).
-   Redirect no Google Cloud: `https://SEU-PROJETO.supabase.co/auth/v1/callback`
-6. GitHub: `git init`, `git add .`, `git commit -m "inicio"`, `git remote add origin URL`, `git push -u origin main`
-7. Vercel: importe o repositório e coloque as 2 variáveis do passo 2. Com HTTPS, o botão "Instalar app" funciona no celular.
+2. Copie `.env.example` para `.env.local` e preencha
+3. `npm install` e `npm run dev`
+
+## Vercel
+- Root Directory: a pasta onde está o `package.json` (raiz do repositório)
+- Framework: Next.js (automático)
+- Variáveis (Settings > Environment Variables), só estas duas:
+  NEXT_PUBLIC_SUPABASE_URL e NEXT_PUBLIC_SUPABASE_ANON_KEY
+- Depois de salvar as variáveis, faça Redeploy
+- Supabase > Authentication > URL Configuration: Site URL = https://SEU-SITE.vercel.app
+  e Redirect URL = https://SEU-SITE.vercel.app/auth/callback

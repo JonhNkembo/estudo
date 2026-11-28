@@ -10,7 +10,7 @@ const BOT = { botId: '239559f0-4928-4962-b625-af0024de3a16', clientId: '96863690
 const CONFIG_SCRIPT = 'https://files.bpcontent.cloud/2026/11/28/12/20261128122310-1ABHR2EI.js';
 
 export default function Chat() {
-  const sb = useRef(supabaseBrowser()).current;
+  const sb = typeof window === 'undefined' ? null : supabaseBrowser();
   const [nome, setNome] = useState('');
   const [pronto, setPronto] = useState(false);
   const [menu, setMenu] = useState(false);
